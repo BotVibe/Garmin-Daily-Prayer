@@ -24,7 +24,7 @@ So benutzt du die App:
 4. Schalte unter Erinnerungen bis zu drei Uhrzeiten ein.
 5. Zur eingestellten Zeit auf Annehmen tippen zeigt den Vers. Ablehnen lässt die Uhr, wie sie ist; die nächste Erinnerung bleibt geplant.
 6. Lange Verse lassen sich scrollen: auf Touch-Uhren nach oben und unten wischen, sonst mit den Tasten Hoch und Runter. Die Bibelstelle steht am Ende des Verses.
-7. Zurück beendet die App und kehrt zum Zifferblatt zurück. Tippen hält die Anzeige in der Helligkeit deiner Uhr an und beendet die App nicht.
+7. Zurück beendet die App und kehrt zum Zifferblatt zurück. Tippen beendet die App nicht. Optional kannst du „Anzeige hell halten“ einschalten (Standard: aus); dann bleibt die Anzeige in der Helligkeit deiner Uhr länger an.
 
 Die App und ihre Einstellungen in Garmin Connect gibt es auf Englisch, Deutsch und Französisch, passend zur Sprache der Uhr. Verse gibt es in vielen Sprachen, darunter die französischen Übersetzungen BDS, NEG79 und SG21.
 

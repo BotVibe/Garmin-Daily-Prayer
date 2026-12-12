@@ -20,9 +20,9 @@ Energieeffiziente **Garmin Connect IQ Watch-App** (Bibelvers des Tages). Sie lä
 1. **Erinnerungen** – Bis zu drei **lokale** Uhrzeiten (einzeln aktivierbar). Jeder aktive Slot feuert **einmal pro Kalendertag** zur HH:MM der Uhr (Zeitzone/DST der Uhr). Deaktivierte Slots feuern nie (ihre gespeicherten Zeiten zählen nicht).
 2. **Ablehnen** – Es passiert nichts; die Uhr läuft normal weiter. Die nächste Erinnerung wird trotzdem geplant. Keine Catch-up-/Doppel-Alerts außerhalb eines fälligen Slots.
 3. **Annehmen** – Die App öffnet die Vers-Ansicht mit dem Spruch des Tages.
-4. **Ausblenden** – Nur die **Zurück**-Taste beendet die App → Zifferblatt. Tippen/Select beendet nicht; sie halten die Anzeige länger hell auf der **Systemhelligkeit** (soweit die Plattform das erlaubt). Lange Verse: nach oben/unten wischen bzw. UP/DOWN-Tasten scrollen (Referenz am Ende); kurze Verse unverändert.
+4. **Ausblenden** – Nur die **Zurück**-Taste beendet die App → Zifferblatt. Tippen/Select beendet nicht. Die optionale Einstellung **Anzeige hell halten** (Default **aus**) hält die Anzeige bei Einschalten länger hell auf der **Systemhelligkeit** (soweit die Plattform das erlaubt); aus gilt der normale Dim-Timeout der Uhr. Lange Verse: nach oben/unten wischen bzw. UP/DOWN-Tasten scrollen (Referenz am Ende); kurze Verse unverändert.
 5. **Manuell** – App im Apps-Menü starten → Vers wird sofort geladen (Cache bevorzugt).
-6. **Einstellungen** – Sprache, Bibelübersetzung nur der gewählten Sprache (inkl. **Zufällig**), Erinnerungszeiten per Stunden-/Minuten-Rad – on-device und (eingeschränkt) in Garmin Connect Mobile.
+6. **Einstellungen** – Sprache, Bibelübersetzung nur der gewählten Sprache (inkl. **Zufällig**), optionales **Anzeige hell halten** (Default aus), Erinnerungszeiten per Stunden-/Minuten-Rad – on-device und (eingeschränkt) in Garmin Connect Mobile.
 7. **Energieeffizienz** – Ein TemporalEvent nur für die *nächste* Zeit, Tages-Cache, dunkles OLED-freundliches UI, kein Polling.
 
 ---
@@ -39,7 +39,7 @@ requestApplicationWake  ──Ablehnen──►  Uhr normal / nächste Zeit gepl
         ▼
    VerseView (Spruch)
         │
-   Tippen/Select → Display hell halten (Systemhelligkeit, kein Exit)
+   Tippen/Select → kein Exit; Display nur hell halten, wenn die Einstellung an ist
    Wischen / UP·DOWN → langen Vers scrollen (falls nötig)
    Zurück → App beendet → Watchface
 
@@ -57,6 +57,7 @@ Menü-Taste → Einstellungen / Aktualisieren
 | --- | --- |
 | Sprache | Alle von DailyVerses.net unterstützten Sprachen |
 | Bibelübersetzung | **Nur** Übersetzungen der gewählten Sprache **plus** „Zufällig (Sprache)“ |
+| Anzeige hell halten | Optional, Default **aus**. An: Vers-Ansicht länger auf Systemhelligkeit halten (Tippen/Select stößt erneut an). Aus: normaler Dim-Timeout der Uhr |
 | Erinnerungen | Slot 1–3: aktiv, Uhrzeit (Zwei-Spalten-Rad Stunde∶Minute) |
 | Aktualisieren | Vers neu von der API laden |
 | Spruch des Tages | Zurück zur Vers-Ansicht |
@@ -65,7 +66,7 @@ Sprachwechsel: passt die gewählte Übersetzung nicht mehr zur Sprache, fällt d
 
 ### Garmin Connect Mobile
 
-Dieselben Properties (`languageIndex`, `translationIndex`, Slot-Flags/Zeiten) sind unter den App-Einstellungen spiegelbar. Garmin Connect akzeptiert in Auswahllisten nur Zahlen und **kann Listen nicht dynamisch nach einer anderen Einstellung filtern**. Deshalb zeigt Connect weiterhin den flachen Katalog: `0` ist „Zufällig“, danach alle Übersetzungen in der Reihenfolge von `Translations.languageIds()`. Eine Kombination, die nicht zur gewählten Sprache passt, wird beim App-Start und bei `onSettingsChanged` auf die Standard-Übersetzung dieser Sprache zurückgesetzt (`AppConfig.normalize`). Das ist die bestmögliche Lösung auf der Connect-Seite; die gefilterte Auswahl gibt es on-device. Die Versionszeile ist dort nur lesbar.
+Dieselben Properties (`languageIndex`, `translationIndex`, `keepScreenLit`, Slot-Flags/Zeiten) sind unter den App-Einstellungen spiegelbar. Garmin Connect akzeptiert in Auswahllisten nur Zahlen und **kann Listen nicht dynamisch nach einer anderen Einstellung filtern**. Deshalb zeigt Connect weiterhin den flachen Katalog: `0` ist „Zufällig“, danach alle Übersetzungen in der Reihenfolge von `Translations.languageIds()`. Eine Kombination, die nicht zur gewählten Sprache passt, wird beim App-Start und bei `onSettingsChanged` auf die Standard-Übersetzung dieser Sprache zurückgesetzt (`AppConfig.normalize`). Das ist die bestmögliche Lösung auf der Connect-Seite; die gefilterte Auswahl gibt es on-device. Die Versionszeile ist dort nur lesbar.
 
 ### Defaults
 
@@ -74,6 +75,7 @@ Dieselben Properties (`languageIndex`, `translationIndex`, Slot-Flags/Zeiten) si
 | Sprache | `languageIndex` **6** → `de` (Deutsch) |
 | Übersetzung | `translationIndex` **13** → `lut` (Luther 2017) |
 | Version | `appVersion` `1.2.1` (nur Anzeige; die App überschreibt den gespeicherten Wert beim Öffnen mit der installierten Version) |
+| Anzeige hell halten | `keepScreenLit` **aus** |
 | Slot 1 | **an**, 08:00 |
 | Slot 2 | aus, 12:00 |
 | Slot 3 | aus, 20:00 |
@@ -146,7 +148,7 @@ source/
 - Minimum **5 Minuten** Abstand zu `Time.now` **und** zum letzten TemporalEvent (`getLastTemporalEventTime`). Erwartete Genauigkeit: typisch wenige Minuten um die Soll-Minute; bis ~5 Min verspätet, wenn die 5‑Min-Regel greift, plus OS-Wake-Latenz.
 - Fetch nur im **Foreground** nach App-Start; Background lädt keine Verse und erzeugt keine Alerts außerhalb fälliger Erinnerungen.
 - Cache-Schlüssel: Datum + Sprache + Übersetzungseinstellung.
-- Anzeige hell halten: `Attention.backlight(true)` (Feature-Check) — Boolean **true** = Systemhelligkeit der Uhr, kein Float-Maximum. Auf OLED ~1 Min Continuous-Limit (`BacklightOnTooLongException`). Tippen setzt den Dim-Timer zurück; Auto-Repeat ~40 s, dann System-Timeout.
+- Anzeige hell halten (Property `keepScreenLit`, Default **aus**): nur wenn an, `Attention.backlight(true)` (Feature-Check) — Boolean **true** = Systemhelligkeit der Uhr, kein Float-Maximum. Auf OLED ~1 Min Continuous-Limit (`BacklightOnTooLongException`). Tippen setzt den Dim-Timer zurück; Auto-Repeat ~40 s, dann System-Timeout. Aus: kein Backlight-Poke und kein Timer; der System-Timeout der Uhr gilt.
 - Lange Verse: Scroll statt „…“-Abschneiden (`onNextPage`/`onPreviousPage` = Wischen bzw. Tasten). Bibelstelle nach dem Vers-Text; kurzer Chevron-Hinweis wenn noch Text folgt.
 
 ### Berechtigungen

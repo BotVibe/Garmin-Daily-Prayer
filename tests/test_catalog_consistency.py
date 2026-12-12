@@ -115,3 +115,32 @@ def test_default_properties_are_valid() -> None:
         minute = int(values[f"slot{slot}Minute"])
         assert 0 <= hour <= 23
         assert 0 <= minute <= 59
+
+    assert values["keepScreenLit"] == "false"
+
+
+def test_keep_screen_lit_is_optional_and_off_by_default() -> None:
+    props = ET.parse(ROOT / "resources/properties/properties.xml").getroot()
+    prop = next(el for el in props.findall("property") if el.attrib["id"] == "keepScreenLit")
+    assert prop.attrib.get("type") == "boolean"
+    assert (prop.text or "").strip() == "false"
+
+    settings = ET.parse(SETTINGS_XML).getroot()
+    setting = next(
+        el
+        for el in settings.findall("setting")
+        if el.attrib.get("propertyKey") == "@Properties.keepScreenLit"
+    )
+    config = setting.find("settingConfig")
+    assert config is not None
+    assert config.attrib.get("type") == "boolean"
+
+    config_src = (ROOT / "source/AppConfig.mc").read_text(encoding="utf-8")
+    assert 'const KEY_KEEP_SCREEN_LIT as String = "keepScreenLit";' in config_src
+    assert "function isKeepScreenLit()" in config_src
+    assert "return false;" in config_src
+
+    menu = (ROOT / "source/SettingsMenu.mc").read_text(encoding="utf-8")
+    assert "SettingKeepScreenLit" in menu
+    assert ":keepScreenLit" in menu
+    assert "AppConfig.setKeepScreenLit" in menu

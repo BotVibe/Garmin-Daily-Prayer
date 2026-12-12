@@ -24,7 +24,7 @@ How to use it:
 4. Turn on up to three reminder times.
 5. At a reminder, choose Accept to see the verse. Decline leaves the watch as it is, and the next reminder stays scheduled.
 6. Long verses scroll: swipe up and down on touch watches, or use the Up and Down buttons. The Bible reference follows at the end of the verse.
-7. Back closes the app and returns to the watch face. Tapping the screen keeps it lit at your watch's brightness and does not exit.
+7. Back closes the app and returns to the watch face. Tapping the screen does not exit. You can optionally turn on "Keep screen lit" (off by default); then the screen stays lit longer at your watch's brightness.
 
 The app and its settings in Garmin Connect are in English, German and French, following your watch language. Verses are available in many languages, including the French translations BDS, NEG79 and SG21.
 

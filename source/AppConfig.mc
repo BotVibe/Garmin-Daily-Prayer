@@ -11,6 +11,9 @@ module AppConfig {
     //! Read-only display value in Garmin Connect; DailyVerseApp keeps it equal
     //! to the packaged AppVersion string (foreground only).
     const KEY_APP_VERSION as String = "appVersion";
+    //! Optional verse-screen backlight hold. Default off: the watch uses its
+    //! own dim timeout. When on, VerseView re-triggers system brightness.
+    const KEY_KEEP_SCREEN_LIT as String = "keepScreenLit";
 
     const DEFAULT_LANGUAGE_ID as String = "de";
     const DEFAULT_TRANSLATION_CODE as String = "lut";
@@ -127,6 +130,20 @@ module AppConfig {
     function setSlotMinute(slot as Number, minute as Number) as Void {
         var key = "slot" + slot.toString() + "Minute";
         Application.Properties.setValue(key, minute);
+    }
+
+    //! True only when the user turned the optional screen-lit hold on.
+    //! Missing or non-boolean values stay off.
+    function isKeepScreenLit() as Boolean {
+        var v = Application.Properties.getValue(KEY_KEEP_SCREEN_LIT);
+        if (v instanceof Boolean) {
+            return v as Boolean;
+        }
+        return false;
+    }
+
+    function setKeepScreenLit(enabled as Boolean) as Void {
+        Application.Properties.setValue(KEY_KEEP_SCREEN_LIT, enabled);
     }
 
     function formatSlotTime(slot as Number) as String {

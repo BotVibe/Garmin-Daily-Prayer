@@ -22,7 +22,7 @@ Comment l’utiliser :
 4. Activez jusqu’à trois heures de rappel.
 5. À l’heure d’un rappel, choisissez Accepter pour voir le verset. Refuser laisse la montre telle quelle, et le prochain rappel reste planifié.
 6. Les longs versets défilent : balayez vers le haut et vers le bas sur les montres tactiles, ou utilisez les boutons Haut et Bas. La référence biblique suit à la fin du verset.
-7. Retour ferme l’application et revient au cadran. Toucher l’écran le maintient allumé à la luminosité de votre montre et ne quitte pas l’application.
+7. Retour ferme l’application et revient au cadran. Toucher l’écran ne quitte pas l’application. Vous pouvez activer « Garder l’écran allumé » (désactivé par défaut) ; l’écran reste alors allumé plus longtemps à la luminosité de votre montre.
 
 L’application et ses réglages dans Garmin Connect sont disponibles en anglais, en allemand et en français, selon la langue de votre montre. Les versets sont disponibles dans de nombreuses langues, dont les traductions françaises BDS, NEG79 et SG21.
 

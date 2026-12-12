@@ -86,6 +86,9 @@ def test_verse_view_exits_on_back_not_select() -> None:
     # Boolean true = system backlight level; never force max brightness (1.0).
     assert "Attention.backlight(true)" in text
     assert "Attention.backlight(1.0)" not in text
+    # Optional hold: default off, and the poke path must check the setting.
+    assert "AppConfig.isKeepScreenLit()" in text
+    assert "applyBacklightSetting" in text
     assert "onNextPage" in text
     assert "onPreviousPage" in text
     assert "scrollBy" in text
@@ -122,6 +125,8 @@ def test_background_wake_only_when_reminder_due() -> None:
 def test_settings_menu_filters_translations_and_uses_time_picker() -> None:
     text = (ROOT / "source" / "SettingsMenu.mc").read_text(encoding="utf-8")
     assert "Translations.codesForLanguage(lang)" in text
+    assert "SettingKeepScreenLit" in text
+    assert "AppConfig.isKeepScreenLit()" in text
     assert "SlotTimePicker" in text
     assert "NumberFactory" in text
     assert "class NumberPickMenu" not in text

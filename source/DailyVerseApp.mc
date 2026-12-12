@@ -58,6 +58,10 @@ class DailyVerseApp extends Application.AppBase {
         // appVersion; restore the real one (foreground only, needs WatchUi).
         if (!_inBackground) {
             syncVersionProperty();
+            var view = _verseView;
+            if (view != null) {
+                (view as VerseView).applyBacklightSetting();
+            }
         }
         AppConfig.normalize();
         ReminderScheduler.scheduleNext();

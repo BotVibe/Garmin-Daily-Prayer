@@ -18,6 +18,7 @@
     <string id="SettingAppVersion">Version</string>
     <string id="SettingLanguage">Sprache</string>
     <string id="SettingTranslation">Bibelübersetzung</string>
+    <string id="SettingKeepScreenLit">Anzeige hell halten</string>
     <string id="TranslationRandom">Zufällig (Sprache)</string>
     <string id="RemindersTitle">Erinnerungen</string>
     <string id="Slot1">Erinnerung 1</string>

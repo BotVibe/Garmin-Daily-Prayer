@@ -36,6 +36,10 @@ HEADER = """<settings>
 """
 
 FOOTER = """
+    <setting propertyKey="@Properties.keepScreenLit" title="@Strings.SettingKeepScreenLit">
+        <settingConfig type="boolean" />
+    </setting>
+
     <setting propertyKey="@Properties.slot1Enabled" title="@Strings.SettingSlot1Enabled">
         <settingConfig type="boolean" />
     </setting>

@@ -20,6 +20,13 @@ class SettingsMainMenu extends WatchUi.Menu2 {
             :translation,
             null
         ));
+        addItem(new WatchUi.ToggleMenuItem(
+            WatchUi.loadResource(Rez.Strings.SettingKeepScreenLit) as String,
+            keepScreenLitSubtitle(),
+            :keepScreenLit,
+            AppConfig.isKeepScreenLit(),
+            null
+        ));
         addItem(new WatchUi.MenuItem(
             WatchUi.loadResource(Rez.Strings.RemindersTitle) as String,
             remindersSubtitle(),
@@ -58,6 +65,13 @@ class SettingsMainMenu extends WatchUi.Menu2 {
         return translationName(code);
     }
 
+    function keepScreenLitSubtitle() as String {
+        if (AppConfig.isKeepScreenLit()) {
+            return WatchUi.loadResource(Rez.Strings.On) as String;
+        }
+        return WatchUi.loadResource(Rez.Strings.Off) as String;
+    }
+
     function remindersSubtitle() as String {
         var parts = [] as Array<String>;
         for (var i = 1; i <= 3; i++) {
@@ -88,6 +102,16 @@ class SettingsMainDelegate extends WatchUi.Menu2InputDelegate {
             WatchUi.pushView(new LanguageMenu(), new LanguageMenuDelegate(), WatchUi.SLIDE_LEFT);
         } else if (id == :translation) {
             WatchUi.pushView(new TranslationMenu(), new TranslationMenuDelegate(), WatchUi.SLIDE_LEFT);
+        } else if (id == :keepScreenLit) {
+            if (item instanceof WatchUi.ToggleMenuItem) {
+                var t = item as WatchUi.ToggleMenuItem;
+                AppConfig.setKeepScreenLit(t.isEnabled());
+                item.setSubLabel(keepScreenLitLabel(t.isEnabled()));
+                var view = getApp().getVerseView();
+                if (view != null) {
+                    view.applyBacklightSetting();
+                }
+            }
         } else if (id == :reminders) {
             WatchUi.pushView(new RemindersMenu(), new RemindersMenuDelegate(), WatchUi.SLIDE_LEFT);
         } else if (id == :refresh) {
@@ -103,6 +127,13 @@ class SettingsMainDelegate extends WatchUi.Menu2InputDelegate {
 
     function onBack() as Void {
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
+    }
+
+    private function keepScreenLitLabel(enabled as Boolean) as String {
+        if (enabled) {
+            return WatchUi.loadResource(Rez.Strings.On) as String;
+        }
+        return WatchUi.loadResource(Rez.Strings.Off) as String;
     }
 }
 
