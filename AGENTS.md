@@ -24,7 +24,7 @@ UI-Default: **Englisch** (`resources`). Weitere UI-Sprachen: Deutsch (`resources
 1. **App-Typ bleibt `watch-app`.** Kein Widget/Glance als Ersatz für den Wake-Flow (Widgets sind auf Zielgeräten oft abgekündigt; Wake braucht die App).
 2. **Nur ein TemporalEvent.** Immer die *nächste* **aktivierte** Slot-Zeit schedulen (`ReminderScheduler.scheduleNext`). Niemals Intervall-Polling. Niemals eine Nicht-Slot-Zeit (z. B. `now+5min`) als Wake registrieren.
 3. **Ablehnen = Idle.** Kein automatisches erneutes Öffnen; nächste Erinnerung trotzdem planen (im Background vor/bei Wake). **`requestApplicationWake` nur wenn `isReminderDueNow`** (lokale Zeit nahe einem aktivierten Slot); sonst nur neu schedulen und exit.
-4. **Nur Zurück in VerseView beendet die App** (`System.exit`) → normales Watchface. Select/Tap beendet **nicht**; sie halten die Anzeige hell (`Attention.backlight(true)` = Systemhelligkeit, nie erzwungenes Maximum). Lange Verse scrollen (`onNextPage`/`onPreviousPage`: Wischen bzw. UP/DOWN); kurze Verse behalten das feste Layout.
+4. **Nur Zurück in VerseView beendet die App** (`System.exit`) → normales Watchface. Select/Tap beendet **nicht**. Die Anzeige länger hell halten ist optional (`keepScreenLit`, Default **aus**). Nur wenn die Einstellung an ist, gilt `Attention.backlight(true)` = Systemhelligkeit, nie erzwungenes Maximum. Aus: kein Poke, kein Backlight-Timer, System-Timeout der Uhr. Lange Verse scrollen (`onNextPage`/`onPreviousPage`: Wischen bzw. UP/DOWN); kurze Verse behalten das feste Layout.
 5. **API:** Plaintext `https://dailyverses.net/get/verse?language=<code>`. Der Website-`verse.js`-Embed ist dokumentiert, aber nicht der Primärpfad.
 6. **`language` Query-Param = Übersetzungscode** (z. B. `lut`), nicht ISO-Sprachcode. Gespeichert wird die Katalog-Position `languageIndex`.
 7. **Übersetzung „Zufällig“** (`translationIndex` 0, intern `random`): stabile Tageswahl aus Codes der Sprache; Ergebnis cachen.
@@ -75,6 +75,7 @@ Keine `WatchUi`-Abhängigkeiten im Background-Pfad.
 | `slotNEnabled` | boolean | N = 1..3 |
 | `slotNHour` | number | 0–23 |
 | `slotNMinute` | number | 0–59 |
+| `keepScreenLit` | boolean | Optionaler Helligkeits-Hold der Vers-Ansicht. Default **`false`**. An: `VerseView` stößt `Attention.backlight(true)` an (Systemhelligkeit). Aus: Watch-Dim-Timeout, kein Timer. On-device und Connect. |
 
 On-Device-Menüs sind die UX-Quelle der Wahrheit für kaskadierende Sprache→Übersetzung: die Übersetzungs-Liste zeigt nur `Translations.codesForLanguage(lang)` (+ „Zufällig“). Wird die Sprache gewechselt und die aktuelle Übersetzung ungültig, Fallback auf `defaultCode(lang)`.
 
@@ -97,7 +98,7 @@ Erinnerungszeiten sind **lokale Wanduhrzeit** der Uhr (`momentForLocalClock` üb
 | Reminder-Algorithmus | `ReminderScheduler.mc`, `tools/dailyverse_lib/reminder.py`, `tests/test_reminder_schedule.py`, **README**, **AGENTS** |
 | Vers-Scroll / Wrap | `VerseView.mc`, `VerseScroll.mc`, `tools/dailyverse_lib/verse_layout.py`, `tests/test_verse_layout.py`, **README**, **AGENTS** |
 | Neue Geräte | `manifest.xml`, **README** Geräte-Liste |
-| UI-Flow (Exit, Menü, Wake, Scroll, Backlight) | Views/Delegates, **README** Nutzerfluss, **AGENTS** Invarianten |
+| UI-Flow (Exit, Menü, Wake, Scroll, Backlight) | Views/Delegates, Settings, **README** Nutzerfluss, **AGENTS** Invarianten |
 | Default-Properties | `properties.xml`, **README** Defaults |
 
 ### Doc-Update-Checkliste (vor Commit)
@@ -140,7 +141,7 @@ Erinnerungszeiten sind **lokale Wanduhrzeit** der Uhr (`momentForLocalClock` üb
 - Sprach-Ressourcen nicht per `deu.resourcePath` / `fre.resourcePath` anhängen. Der Default-Jungle mappt `resources-<lang>` auf `base.lang.<lang>` (Default-Strings = Englisch in `resources/`).
 - Connect-Settings vom Typ `list` akzeptieren nur numerische `listEntry`-Werte und können nicht von einer anderen Setting abhängen. `settings.xml` kommt aus `tools/gen_settings.py`.
 - Layouts erzeugen Custom-Drawables mit einem Parameter-Dictionary. `initialize(params)` muss es an `Drawable.initialize` weiterreichen.
-- `Attention.backlight`: Feature-Check (`Attention has :backlight`); **`backlight(true)`** hält die Anzeige auf der **Systemhelligkeit** (Boolean = Gerätelevel). Float-Werte (z. B. `1.0`) würden die Helligkeit explizit setzen und sind unerwünscht. Auf OLED kann längeres Halten `BacklightOnTooLongException` werfen (~1 Min). System-Timeout der Hintergrundbeleuchtung bleibt maßgeblich; die App kann nur erneut anstoßen, nicht dauerhaft erzwingen.
+- `Attention.backlight`: Feature-Check (`Attention has :backlight`); **`backlight(true)`** hält die Anzeige auf der **Systemhelligkeit** (Boolean = Gerätelevel). Float-Werte (z. B. `1.0`) würden die Helligkeit explizit setzen und sind unerwünscht. Auf OLED kann längeres Halten `BacklightOnTooLongException` werfen (~1 Min). Nur wenn `keepScreenLit` an ist (Default aus). System-Timeout der Hintergrundbeleuchtung bleibt maßgeblich; die App kann nur erneut anstoßen, nicht dauerhaft erzwingen.
 - Lange Verse: wenn der Text selbst bei `FONT_XTINY` nicht in die Verse-TextArea passt → Scroll-Modus (`VerseScroll` + manuelles Word-Wrap). Referenz erst nach dem Vers-Text; Chevron „mehr unten“. Short-Pfad unverändert (Layout-TextAreas).
 
 ---

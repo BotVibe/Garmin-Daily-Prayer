@@ -112,5 +112,6 @@ def test_verse_view_uses_system_backlight_not_max() -> None:
     )
     assert "Attention.backlight(true)" in text
     assert "Attention.backlight(1.0)" not in text
+    assert "AppConfig.isKeepScreenLit()" in text
     assert "VerseScroll" in text
     assert "scrollBy" in text

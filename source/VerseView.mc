@@ -7,7 +7,8 @@ import Toybox.Timer;
 import Toybox.WatchUi;
 
 //! Primary screen: loading / verse / error. Back dismisses to watch face.
-//! Tap / Select keep the screen lit (backlight poke) and do not exit.
+//! Tap / Select do not exit. They re-trigger the backlight only when the
+//! optional keepScreenLit setting is on (default off).
 //! Long verses that do not fit scroll; short verses keep the fixed layout.
 class VerseView extends WatchUi.View {
 
@@ -56,8 +57,7 @@ class VerseView extends WatchUi.View {
             Application.Storage.deleteValue("openedFromReminder");
         } catch (e) {
         }
-        pokeBacklight();
-        startBacklightTimer();
+        applyBacklightSetting();
     }
 
     function onHide() as Void {
@@ -144,11 +144,26 @@ class VerseView extends WatchUi.View {
         loadVerse(true);
     }
 
+    //! Start or stop the optional backlight hold after the verse opens or the
+    //! setting changes. Off (the default) leaves the watch's own dim timeout.
+    function applyBacklightSetting() as Void {
+        if (AppConfig.isKeepScreenLit()) {
+            pokeBacklight();
+            startBacklightTimer();
+        } else {
+            stopBacklightTimer();
+        }
+    }
+
     //! Keep the display lit / reset the system backlight dim timer at the
     //! user's system brightness. Boolean true = system level (never raises
     //! above the watch setting). Float brightness is intentionally unused.
-    //! Safe no-op when Attention.backlight is missing or the OLED hold limit trips.
+    //! No-op when the optional setting is off, Attention.backlight is missing,
+    //! or the OLED hold limit trips.
     function pokeBacklight() as Void {
+        if (!AppConfig.isKeepScreenLit()) {
+            return;
+        }
         if (!(Attention has :backlight)) {
             return;
         }
@@ -171,6 +186,9 @@ class VerseView extends WatchUi.View {
 
     private function startBacklightTimer() as Void {
         stopBacklightTimer();
+        if (!AppConfig.isKeepScreenLit()) {
+            return;
+        }
         _backlightTicks = 0;
         var timer = new Timer.Timer();
         _backlightTimer = timer;
@@ -452,7 +470,8 @@ class VerseDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
-    //! Select / touch must not exit — only reset the backlight dim timer.
+    //! Select / touch must not exit. They reset the backlight dim timer only
+    //! when keepScreenLit is on.
     function onSelect() as Boolean {
         keepLit();
         return true;

@@ -8,6 +8,8 @@
     <property id="languageIndex" type="number">6</property>
     <!-- Catalog position of the translation; 0 = random, 13 = "lut" (Luther 2017). -->
     <property id="translationIndex" type="number">13</property>
+    <!-- Optional: hold the verse screen at system brightness. Off by default. -->
+    <property id="keepScreenLit" type="boolean">false</property>
 
     <property id="slot1Enabled" type="boolean">true</property>
     <property id="slot1Hour" type="number">8</property>
