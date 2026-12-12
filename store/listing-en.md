@@ -40,7 +40,7 @@ Bible, verse, verse of the day, devotion, prayer, reminder, Daily Verse, DailyVe
 
 ## What's New
 
-The version number in the settings is now always shown correctly.
+Keeping the screen lit while reading the verse is now optional: turn on "Keep screen lit" in the settings if you want it. It is off by default.
 
 ## Support
 

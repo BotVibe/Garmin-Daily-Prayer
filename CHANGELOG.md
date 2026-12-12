@@ -7,6 +7,8 @@ and this project uses [semantic versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-12
+
 ### Changed
 
 - Holding the verse screen at the watch’s system brightness is now an optional setting (**Keep screen lit** / **Anzeige hell halten** / **Garder l’écran allumé**). Default is **off**: the watch uses its own dim timeout. When the setting is on, tap, Select, and a short auto-repeat still re-trigger `Attention.backlight(true)` (system brightness, never a forced maximum).

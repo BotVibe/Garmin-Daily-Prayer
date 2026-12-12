@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 # Single expected release version for every place that carries it.
-APP_VERSION = "1.2.1"
+APP_VERSION = "1.3.0"
 
 REQUIRED_FILES = [
     "README.md",

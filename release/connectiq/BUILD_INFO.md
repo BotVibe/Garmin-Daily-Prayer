@@ -7,16 +7,16 @@ upload has to sign every later update of this app.
 | | |
 | --- | --- |
 | App | Daily Verse |
-| Version | 1.2.1 |
+| Version | 1.3.0 |
 | App id | `5af97fbc-6678-4ebe-8e0a-2cddfca4a32b` |
 | Type | watch-app |
 | Min API | 4.0.0 |
 | SDK | 9.2.0 |
-| Built | 2026-10-26 |
-| Git | tag v1.2.1 (commit "Release 1.2.1", built from `8668037` + appVersion sync fix + version bump) |
+| Built | 2026-12-12 |
+| Git | tag v1.3.0 (commit "Release 1.3.0", built from `6d258f2` + version bump) |
 | Devices | 28 manifest products, 45/45 device targets built |
 | Package | `release/connectiq/app.iq (not committed)` |
-| SHA-256 | `22c0f6a9e750bdbd1a10a9b8d283f810f1b22e94fa93e204eb6a7d649bf85cf9` |
+| SHA-256 | `ed0f8bf92a3b233feb58a0d3cf192ec3e92324029d36743e7929bb4ec9f9907c` |
 | Developer key | `~/.config/ciq-release/developer_key.der` (box) |
 | Price | free |
 

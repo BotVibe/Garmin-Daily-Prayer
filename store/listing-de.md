@@ -40,7 +40,7 @@ Bibel, Bibelvers, Vers des Tages, Andacht, Gebet, Erinnerung, Daily Verse, Daily
 
 ## Was ist neu
 
-Die Versionsnummer in den Einstellungen wird jetzt immer korrekt angezeigt.
+Die Anzeige beim Lesen des Verses hell zu halten ist jetzt optional: Schalte dazu „Anzeige hell halten“ in den Einstellungen ein. Standardmässig ist die Option aus.
 
 ## Support
 

@@ -38,7 +38,7 @@ Bible, verset, verset du jour, dévotion, prière, rappel, Daily Verse, DailyVer
 
 ## Nouveautés
 
-Le numéro de version dans les paramètres s’affiche désormais toujours correctement.
+Garder l’écran allumé pendant la lecture du verset est désormais facultatif : activez « Garder l’écran allumé » dans les réglages si vous le souhaitez. Cette option est désactivée par défaut.
 
 ## Support
 
