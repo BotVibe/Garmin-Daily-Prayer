@@ -30,6 +30,8 @@ The app and its settings in Garmin Connect are in English, German and French, fo
 
 The verse is stored for the current day. With no phone connection the app shows the last verse it loaded.
 
+Note: Reminders require the Background permission. The app wakes the watch only at the configured times (max. 3x/day).
+
 Source: https://dailyverses.net/
 
 Source code: https://github.com/BotVibe/Garmin-Daily-Prayer

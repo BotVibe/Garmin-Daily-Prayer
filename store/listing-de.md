@@ -30,6 +30,8 @@ Die App und ihre Einstellungen in Garmin Connect gibt es auf Englisch, Deutsch u
 
 Der Vers wird für den aktuellen Tag gespeichert. Ohne Verbindung zum Telefon zeigt die App den zuletzt geladenen Vers.
 
+Hinweis: Erinnerungen erfordern die Background-Berechtigung. Die App weckt die Uhr nur zu den eingestellten Zeiten (max. 3x/Tag).
+
 Quelle: https://dailyverses.net/
 
 Quellcode: https://github.com/BotVibe/Garmin-Daily-Prayer
